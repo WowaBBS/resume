@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'resume/**'
-      - 'resume-en/**'
+      - 'cv/**'
       - 'tools/**'
       - '.github/workflows/build.yml'
   workflow_dispatch:
@@ -36,17 +36,18 @@ jobs:
 
       - name: Assemble docx and READMEs
         run: |
-          python tools/build_resume.py resume --docx --readme "$PWD/README.ru.md" --lang ru --alt README.md
-          python tools/build_resume.py resume-en --docx --readme "$PWD/README.md" --lang en --alt README.ru.md
+          python tools/build_resume.py resume/ru --docx --readme "$PWD/README.ru.md" --lang ru --alt README.md
+          python tools/build_resume.py resume/en --docx --readme "$PWD/README.md" --lang en --alt README.ru.md
 
       - name: Convert to PDF
         run: |
-          soffice --headless --convert-to pdf --outdir build/resume build/resume/resume.docx
-          soffice --headless --convert-to pdf --outdir build/resume-en build/resume-en/resume.docx
-          cp build/resume/resume.pdf savin_vladimir_cv.pdf
-          cp build/resume-en/resume.pdf savin_vladimir_cv_en.pdf
-          cp build/resume/resume.docx savin_vladimir_cv.docx
-          cp build/resume-en/resume.docx savin_vladimir_cv_en.docx
+          mkdir -p cv
+          soffice --headless --convert-to pdf --outdir build/ru build/ru/resume.docx
+          soffice --headless --convert-to pdf --outdir build/en build/en/resume.docx
+          cp build/ru/resume.pdf cv/savin_vladimir_cv.pdf
+          cp build/en/resume.pdf cv/savin_vladimir_cv_en.pdf
+          cp build/ru/resume.docx cv/savin_vladimir_cv.docx
+          cp build/en/resume.docx cv/savin_vladimir_cv_en.docx
 
       - name: Drop unchanged PDFs
         run: |
@@ -54,7 +55,7 @@ jobs:
           # LibreOffice пишет в PDF дату создания, поэтому байты меняются даже при
           # одинаковом тексте. Сравниваем извлечённый текст: если он совпадает —
           # оставляем закоммиченный файл, чтобы бот не создавал пустые коммиты.
-          for f in savin_vladimir_cv.pdf savin_vladimir_cv_en.pdf; do
+          for f in cv/savin_vladimir_cv.pdf cv/savin_vladimir_cv_en.pdf; do
             if git cat-file -e "HEAD:$f" 2>/dev/null; then
               git show "HEAD:$f" > /tmp/old.pdf
               pdftotext -q /tmp/old.pdf /tmp/old.txt || true
@@ -73,8 +74,8 @@ jobs:
       - name: Check page count
         run: |
           set -eu
-          ru=$(pdfinfo savin_vladimir_cv.pdf | awk '/^Pages:/ {print $2}')
-          en=$(pdfinfo savin_vladimir_cv_en.pdf | awk '/^Pages:/ {print $2}')
+          ru=$(pdfinfo cv/savin_vladimir_cv.pdf | awk '/^Pages:/ {print $2}')
+          en=$(pdfinfo cv/savin_vladimir_cv_en.pdf | awk '/^Pages:/ {print $2}')
           echo "ru=$ru en=$en"
           test "$ru" = "2" || { echo "::error::русское резюме не 2 страницы, а $ru"; exit 1; }
           test "$en" = "2" || { echo "::error::английское резюме не 2 страницы, а $en"; exit 1; }
@@ -83,7 +84,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md README.ru.md savin_vladimir_cv.pdf savin_vladimir_cv_en.pdf savin_vladimir_cv.docx savin_vladimir_cv_en.docx
+          git add README.md README.ru.md cv
           if git diff --cached --quiet; then
             echo "nothing changed"
           else

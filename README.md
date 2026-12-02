@@ -1,4 +1,4 @@
-<p align="right"><a href="README.ru.md">Русский</a> · <b>English</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="savin_vladimir_cv_en.pdf">PDF</a> · <a href="savin_vladimir_cv_en.docx">DOCX</a></p>
+<p align="right"><a href="README.ru.md">Русский</a> · <b>English</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_en.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_en.docx">DOCX</a></p>
 
 # Vladimir Savin
 
@@ -95,5 +95,5 @@ Samara State University, 1999–2005. Faculty of Mechanics and Mathematics, Comp
 
 ---
 
-_Sources: `resume/` (ru), `resume-en/` (en). PDF and DOCX are rebuilt automatically
+_Sources: `resume/ru/` (ru), `resume/en/` (en). PDF and DOCX are rebuilt automatically
 whenever these files change._

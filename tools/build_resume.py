@@ -33,24 +33,27 @@ README_HEAD = {
 # Only the Russian page gets a portrait: the international page stays text-only.
 # `align="right"` on <img> makes the text wrap around the picture; if GitHub ever
 # strips it, the fallback is a plain left-aligned image above the name.
-PHOTO_BLOCK = """
-<img src="resume/photo.jpg" width="140" align="right" alt="Владимир Савин">
-"""
+def photo_block(folder):
+    """Портрет лежит рядом с исходниками; путь в README должен быть относительным."""
+    return f'\n<img src="{Path(folder).as_posix()}/photo.jpg" width="140" align="right" alt="Владимир Савин">\n'
 
-PDF_RU = '[PDF](savin_vladimir_cv.pdf)'
-PDF_EN = '[PDF](savin_vladimir_cv_en.pdf)'
-DOCX_RU = '[DOCX](savin_vladimir_cv.docx)'
-DOCX_EN = '[DOCX](savin_vladimir_cv_en.docx)'
+# Готовые документы лежат в отдельной папке, чтобы корень витрины не шумел бинарниками.
+CV_DIR = 'cv'
+
+PDF_RU = f'[PDF]({CV_DIR}/savin_vladimir_cv.pdf)'
+PDF_EN = f'[PDF]({CV_DIR}/savin_vladimir_cv_en.pdf)'
+DOCX_RU = f'[DOCX]({CV_DIR}/savin_vladimir_cv.docx)'
+DOCX_EN = f'[DOCX]({CV_DIR}/savin_vladimir_cv_en.docx)'
 
 README_FOOTER = """
 ---
 
-_Sources: `resume/` (ru), `resume-en/` (en). PDF and DOCX are rebuilt automatically
+_Sources: `resume/ru/` (ru), `resume/en/` (en). PDF and DOCX are rebuilt automatically
 whenever these files change._
 """
 
 
-def readme_text(folder, lang, alt):
+def readme_text(folder, lang, alt, rel=None):
     text, _ = assemble(folder)
     # The photo directive carries a local absolute path — keep it out of README.
     text = '\n'.join(l for l in text.split('\n') if not l.strip().startswith('<!-- photo:'))
@@ -69,25 +72,26 @@ def readme_text(folder, lang, alt):
         line = ('<p align="right">'
                 '<b>Русский</b> · <a href="README.md">English</a>'
                 + '&nbsp;' * GAP +
-                '<a href="savin_vladimir_cv.pdf">PDF</a> · '
-                '<a href="savin_vladimir_cv.docx">DOCX</a></p>')
+                f'<a href="{CV_DIR}/savin_vladimir_cv.pdf">PDF</a> · '
+                f'<a href="{CV_DIR}/savin_vladimir_cv.docx">DOCX</a></p>')
     else:
         line = ('<p align="right">'
                 '<a href="README.ru.md">Русский</a> · <b>English</b>'
                 + '&nbsp;' * GAP +
-                '<a href="savin_vladimir_cv_en.pdf">PDF</a> · '
-                '<a href="savin_vladimir_cv_en.docx">DOCX</a></p>')
+                f'<a href="{CV_DIR}/savin_vladimir_cv_en.pdf">PDF</a> · '
+                f'<a href="{CV_DIR}/savin_vladimir_cv_en.docx">DOCX</a></p>')
     head = line
     if lang == 'ru':
         # GitHub draws a border under every H1. Declare the float after the
         # heading so that border is painted first and the portrait is not cut.
+        photo = photo_block(rel or folder.name).strip()
         lines = text.split('\n')
         h1 = next((i for i, l in enumerate(lines) if l.startswith('# ')), None)
         if h1 is not None:
-            lines[h1 + 1:h1 + 1] = ['', PHOTO_BLOCK.strip()]
+            lines[h1 + 1:h1 + 1] = ['', photo]
             text = '\n'.join(lines)
         else:
-            head += '\n' + PHOTO_BLOCK.strip()
+            head += '\n' + photo
     footer = README_FOOTER
     return head + '\n\n' + text.rstrip('\n') + '\n' + footer
 
@@ -136,6 +140,7 @@ def assemble(folder):
 def main(argv):
     if len(argv) < 2:
         raise SystemExit('usage: build_resume.py <resume-folder> [--docx] [--readme <path> --lang ru|en --alt <file>]')
+    rel = Path(argv[1]).as_posix()          # как папка называется внутри репозитория
     folder = Path(argv[1]).resolve()
     text, parts = assemble(folder)
     out_dir = BUILD / folder.name
@@ -148,7 +153,7 @@ def main(argv):
         target = Path(argv[argv.index('--readme') + 1]).resolve()
         lang = argv[argv.index('--lang') + 1] if '--lang' in argv else 'ru'
         alt = argv[argv.index('--alt') + 1] if '--alt' in argv else 'README.md'
-        target.write_text(readme_text(folder, lang, alt), encoding='utf-8', newline='\n')
+        target.write_text(readme_text(folder, lang, alt, rel=rel), encoding='utf-8', newline='\n')
         print(f'{target}: README generated ({lang})')
 
     if '--docx' in argv:

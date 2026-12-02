@@ -1,8 +1,8 @@
-<p align="right"><b>Русский</b> · <a href="README.md">English</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="savin_vladimir_cv.pdf">PDF</a> · <a href="savin_vladimir_cv.docx">DOCX</a></p>
+<p align="right"><b>Русский</b> · <a href="README.md">English</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv.pdf">PDF</a> · <a href="cv/savin_vladimir_cv.docx">DOCX</a></p>
 
 # Владимир Савин
 
-<img src="resume/photo.jpg" width="140" align="right" alt="Владимир Савин">
+<img src="resume/ru/photo.jpg" width="140" align="right" alt="Владимир Савин">
 
 **Tech Lead / Senior C++ Programmer — Unreal Engine**
 
@@ -98,5 +98,5 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 
 ---
 
-_Sources: `resume/` (ru), `resume-en/` (en). PDF and DOCX are rebuilt automatically
+_Sources: `resume/ru/` (ru), `resume/en/` (en). PDF and DOCX are rebuilt automatically
 whenever these files change._
