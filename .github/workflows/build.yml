@@ -18,6 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Нужна вся история: решение о пересборке сравнивает диапазон
+          # github.event.before..github.sha, а при depth=1 предыдущего коммита в
+          # клоне нет и проверка всегда скатывается в «пересобрать».
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
