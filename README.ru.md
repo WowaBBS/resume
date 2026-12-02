@@ -1,4 +1,4 @@
-<p align="right"><b>Русский</b> · <a href="README.md">English</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv.pdf">PDF</a> · <a href="cv/savin_vladimir_cv.docx">DOCX</a></p>
+<p align="right"><b>Русский</b> · <a href="README.md">English</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_ru.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_ru.docx">DOCX</a></p>
 
 # Владимир Савин
 

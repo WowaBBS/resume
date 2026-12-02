@@ -40,9 +40,9 @@ def photo_block(folder):
 # Готовые документы лежат в отдельной папке, чтобы корень витрины не шумел бинарниками.
 CV_DIR = 'cv'
 
-PDF_RU = f'[PDF]({CV_DIR}/savin_vladimir_cv.pdf)'
+PDF_RU = f'[PDF]({CV_DIR}/savin_vladimir_cv_ru.pdf)'
 PDF_EN = f'[PDF]({CV_DIR}/savin_vladimir_cv_en.pdf)'
-DOCX_RU = f'[DOCX]({CV_DIR}/savin_vladimir_cv.docx)'
+DOCX_RU = f'[DOCX]({CV_DIR}/savin_vladimir_cv_ru.docx)'
 DOCX_EN = f'[DOCX]({CV_DIR}/savin_vladimir_cv_en.docx)'
 
 README_FOOTER = """
@@ -72,8 +72,8 @@ def readme_text(folder, lang, alt, rel=None):
         line = ('<p align="right">'
                 '<b>Русский</b> · <a href="README.md">English</a>'
                 + '&nbsp;' * GAP +
-                f'<a href="{CV_DIR}/savin_vladimir_cv.pdf">PDF</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv.docx">DOCX</a></p>')
+                f'<a href="{CV_DIR}/savin_vladimir_cv_ru.pdf">PDF</a> · '
+                f'<a href="{CV_DIR}/savin_vladimir_cv_ru.docx">DOCX</a></p>')
     else:
         line = ('<p align="right">'
                 '<a href="README.ru.md">Русский</a> · <b>English</b>'

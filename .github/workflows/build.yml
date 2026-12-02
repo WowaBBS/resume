@@ -34,28 +34,48 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             libreoffice-writer fonts-crosextra-carlito poppler-utils
 
+      - name: Decide whether to rebuild
+        id: decide
+        run: |
+          set -eu
+          before="${{ github.event.before }}"
+          after="${{ github.sha }}"
+          if [ "${{ github.event_name }}" != "push" ] \
+             || [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "${before}^{commit}" 2>/dev/null; then
+            # Принудительный запуск или новый диапазон: пересобираем на всякий случай.
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+            echo "no usable commit range: rebuild"
+          else
+            python tools/should_rebuild.py --before "$before" --after "$after" \
+              --github-output "$GITHUB_OUTPUT"
+          fi
+
       - name: Assemble docx and READMEs
+        if: steps.decide.outputs.rebuild == 'true'
         run: |
           python tools/build_resume.py resume/ru --docx --readme "$PWD/README.ru.md" --lang ru --alt README.md
           python tools/build_resume.py resume/en --docx --readme "$PWD/README.md" --lang en --alt README.ru.md
 
       - name: Convert to PDF
+        if: steps.decide.outputs.rebuild == 'true'
         run: |
           mkdir -p cv
           soffice --headless --convert-to pdf --outdir build/ru build/ru/resume.docx
           soffice --headless --convert-to pdf --outdir build/en build/en/resume.docx
-          cp build/ru/resume.pdf cv/savin_vladimir_cv.pdf
+          cp build/ru/resume.pdf cv/savin_vladimir_cv_ru.pdf
           cp build/en/resume.pdf cv/savin_vladimir_cv_en.pdf
-          cp build/ru/resume.docx cv/savin_vladimir_cv.docx
+          cp build/ru/resume.docx cv/savin_vladimir_cv_ru.docx
           cp build/en/resume.docx cv/savin_vladimir_cv_en.docx
 
       - name: Drop unchanged PDFs
+        if: steps.decide.outputs.rebuild == 'true'
         run: |
           set -eu
           # LibreOffice пишет в PDF дату создания, поэтому байты меняются даже при
           # одинаковом тексте. Сравниваем извлечённый текст: если он совпадает —
           # оставляем закоммиченный файл, чтобы бот не создавал пустые коммиты.
-          for f in cv/savin_vladimir_cv.pdf cv/savin_vladimir_cv_en.pdf; do
+          for f in cv/savin_vladimir_cv_ru.pdf cv/savin_vladimir_cv_en.pdf; do
             if git cat-file -e "HEAD:$f" 2>/dev/null; then
               git show "HEAD:$f" > /tmp/old.pdf
               pdftotext -q /tmp/old.pdf /tmp/old.txt || true
@@ -72,15 +92,17 @@ jobs:
           done
 
       - name: Check page count
+        if: steps.decide.outputs.rebuild == 'true'
         run: |
           set -eu
-          ru=$(pdfinfo cv/savin_vladimir_cv.pdf | awk '/^Pages:/ {print $2}')
+          ru=$(pdfinfo cv/savin_vladimir_cv_ru.pdf | awk '/^Pages:/ {print $2}')
           en=$(pdfinfo cv/savin_vladimir_cv_en.pdf | awk '/^Pages:/ {print $2}')
           echo "ru=$ru en=$en"
           test "$ru" = "2" || { echo "::error::русское резюме не 2 страницы, а $ru"; exit 1; }
           test "$en" = "2" || { echo "::error::английское резюме не 2 страницы, а $en"; exit 1; }
 
       - name: Commit rebuilt files
+        if: steps.decide.outputs.rebuild == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
