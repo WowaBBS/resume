@@ -48,6 +48,28 @@ jobs:
           cp build/resume/resume.docx savin_vladimir_cv.docx
           cp build/resume-en/resume.docx savin_vladimir_cv_en.docx
 
+      - name: Drop unchanged PDFs
+        run: |
+          set -eu
+          # LibreOffice пишет в PDF дату создания, поэтому байты меняются даже при
+          # одинаковом тексте. Сравниваем извлечённый текст: если он совпадает —
+          # оставляем закоммиченный файл, чтобы бот не создавал пустые коммиты.
+          for f in savin_vladimir_cv.pdf savin_vladimir_cv_en.pdf; do
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then
+              git show "HEAD:$f" > /tmp/old.pdf
+              pdftotext -q /tmp/old.pdf /tmp/old.txt || true
+              pdftotext -q "$f" /tmp/new.txt || true
+              if cmp -s /tmp/old.txt /tmp/new.txt; then
+                git checkout -- "$f"
+                echo "unchanged, keep committed: $f"
+              else
+                echo "text changed: $f"
+              fi
+            else
+              echo "new file: $f"
+            fi
+          done
+
       - name: Check page count
         run: |
           set -eu

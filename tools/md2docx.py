@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Markdown -> styled DOCX for resume documents."""
+import os
 import re
 import sys
+import zipfile
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -140,6 +142,25 @@ def left_bar(paragraph, color='9DB2D6'):
 
 
 PHOTO_RE = re.compile(r'^<!--\s*photo:\s*(.+?)\s*-->$')
+
+
+def normalize_docx(path, date_time=(1980, 1, 1, 0, 0, 0)):
+    """Rewrite the .docx zip with fixed entry timestamps.
+
+    python-docx stores the current time in every zip entry, so two builds from
+    identical sources produce different bytes. That made CI commit a "regenerate"
+    commit on every push. Fixed timestamps make the output reproducible.
+    """
+    path = str(path)
+    tmp = path + '.tmp'
+    with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            info = zipfile.ZipInfo(item.filename, date_time=date_time)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o600 << 16
+            dst.writestr(info, data)
+    os.replace(tmp, path)
 
 
 def no_table_borders(table):
@@ -374,6 +395,7 @@ def build(md_path, docx_path):
     doc.core_properties.author = 'Владимир Савин'
     doc.core_properties.title = 'Резюме — Владимир Савин'
     doc.save(docx_path)
+    normalize_docx(docx_path)
     print('saved', docx_path)
 
 
