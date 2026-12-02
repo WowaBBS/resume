@@ -3,14 +3,11 @@ June 2019 – December 2025 · **BULLET YEETERS** (Steam, Epic Games Store)
 
 Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, Kubernetes, CI/CD.
 
-- Designed the architecture of the networked game and the boundaries of ~45 subsystems; led a team of up to 30 people, ran code reviews, technical interviews, and mentoring.
-- Delivered cross-platform builds for Windows, Linux, macOS, iOS, and Android, including migration between Unreal Engine versions and third-party integrations via CI/CD.
-- Built a replicated inventory with the full feature set of the INSOMNIA system while minimizing network traffic.
-- Implemented JSON serialization on Unreal Engine reflection (an `nlohmann/json` analogue aware of `UStruct`), removing hand-written serialization code; the team used it for all service communication, not only with our backend.
-- Built the client–backend integration layer used by all gameplay developers.
-- Implemented additional content loading beyond the stock UE pipeline, plus asset preloading and deferred loading to eliminate hitches and reduce memory use.
-- Built the logging system: reflection-based output of complex types, per-subsystem verbosity in shipping and editor builds, multiple sinks (file, editor, metrics), async and sync modes.
-- Built backend services: game server orchestrator (full lifecycle, demand prediction, build delivery, log collection, scale-down), matchmaking (region, teams, parameters), inventory, monitoring, push notifications.
-- Built anti-cheat and server-side validation on a "never trust the client" principle: rule sets, digital signatures, duplicated client-side validation to avoid latency.
-- Built the gameplay metrics tooling: structured action logging, an API for sending events and running ad-hoc queries, plus docs and examples for developers. It ran alongside GameAnalytics, Firebase, and MMPs: the analyst built cohort reports and A/B tests on this data, and the team caught bugs on first users.
-- **Scale:** 15 matches/second with 20 players each; 10,000 concurrent players (architected for 100,000); 34 orchestrators and 30 game servers per orchestrator.
+- **Architecture and team:** client–server game with ~45 subsystems; led up to 30 engineers (6 C++ / 15 Blueprint) — code reviews, interviews, mentoring. Designed APIs so that correct use was the easy path and typical mistakes cost less; owned technical decisions with their cost and risk.
+- **Gameplay:** inventory, attributes and modifiers, saves, UI, interactions; prototypes of session-based shooters (TPS/FPS/RTS) and an ability system.
+- **Networking and anti-cheat:** replicated inventory with minimized traffic; "smart client — dumb backend" — heavy work on the client, the server validates rules and digital signatures, with part of the validation duplicated client-side to avoid latency.
+- **Developer platform:** JSON serialization on UE reflection aware of `UStruct`/`UProperty` — no hand-written serialization code, used for communication with any service; a single client–backend integration layer; a content loader bypassing the stock pipeline; logging and a UE log parser collecting logs from all servers and clients.
+- **Integrations:** purchases via Steamworks and EOS SDKs (internal API used by every developer), IronSource and Tenjin for rewarded-ad purchases, GameAnalytics, Firebase, MMPs; keeping third-party integrations alive across UE and Android/macOS API migrations.
+- **Backend:** game server orchestrator with resource-based shutdown and a pool of ready-to-play instances, matchmaking, inventory, friends and chats, monitoring with Telegram alerts, and a metrics/analytics platform.
+- **Engineering practice:** automated tests on the backend and in C++ — about 120 files and 15,000 lines, scenario checks (request → response → resulting state) for inventory, lobby, queues, and match start; a Docker/Kubernetes specification for the orchestrator; CI/CD and builds for five platforms.
+- **Scale:** 15 matches/second with 20 players each; 10,000 concurrent players (architected for 100,000); up to 34 orchestrators and 30 servers each (architecture: 500 and 100).
