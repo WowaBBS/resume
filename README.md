@@ -32,7 +32,7 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 - **Networking and anti-cheat:** replicated inventory with minimized traffic; "smart client — dumb backend" — heavy work on the client, the server validates rules and digital signatures, with part of the validation duplicated client-side to avoid latency.
 - **Developer platform:** JSON serialization on UE reflection aware of `UStruct`/`UProperty` — no hand-written serialization code, used for communication with any service; a single client–backend integration layer; a content loader bypassing the stock pipeline; logging and a UE log parser collecting logs from all servers and clients.
 - **Integrations:** purchases via Steamworks and EOS SDKs (internal API used by every developer), IronSource and Tenjin for rewarded-ad purchases, GameAnalytics, Firebase, MMPs; keeping third-party integrations alive across UE and Android/macOS API migrations.
-- **Backend:** game server orchestrator with resource-based shutdown and a pool of ready-to-play instances, matchmaking, inventory, friends and chats, monitoring with Telegram alerts, and a metrics/analytics platform.
+- **Backend:** a modular monolith on PHP with per-server service activation; game server orchestrator with resource-based shutdown and a pool of ready-to-play instances, matchmaking, inventory, friends and chats, monitoring with Telegram alerts, and a metrics/analytics platform.
 - **Engineering practice:** automated tests on the backend and in C++ — about 120 files and 15,000 lines, scenario checks (request → response → resulting state) for inventory, lobby, queues, and match start; a Docker/Kubernetes specification for the orchestrator; CI/CD and builds for five platforms.
 - **Scale:** 15 matches/second with 20 players each; 10,000 concurrent players (architected for 100,000); up to 34 orchestrators and 30 servers each (architecture: 500 and 100).
 
@@ -92,6 +92,8 @@ Stack: Java, Oracle, PostgreSQL, Spring, JUnit, CI/CD.
 Samara State University, 1999–2005. Faculty of Mechanics and Mathematics, Computer Security. MSc equivalent.
 
 **Languages:** Russian — native; English — **B2** (technical documentation and written communication: confident; limited speaking practice).
+
+**Full version** (detailed, not squeezed into two pages): [PDF](cv/savin_vladimir_cv_full_en.pdf) · [DOCX](cv/savin_vladimir_cv_full_en.docx) · [as text](cv/savin_vladimir_cv_full_en.md) — easier for search and AI.
 
 ---
 

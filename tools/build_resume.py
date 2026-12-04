@@ -45,6 +45,17 @@ PDF_EN = f'[PDF]({CV_DIR}/savin_vladimir_cv_en.pdf)'
 DOCX_RU = f'[DOCX]({CV_DIR}/savin_vladimir_cv_ru.docx)'
 DOCX_EN = f'[DOCX]({CV_DIR}/savin_vladimir_cv_en.docx)'
 
+FULL_LINKS = {
+    'ru': (f'\n**Полная версия** (подробно, без сжатия под две страницы): '
+           f'[PDF]({CV_DIR}/savin_vladimir_cv_full_ru.pdf) · '
+           f'[DOCX]({CV_DIR}/savin_vladimir_cv_full_ru.docx) · '
+           f'[текстом]({CV_DIR}/savin_vladimir_cv_full_ru.md) — удобно для поиска и ИИ.\n'),
+    'en': (f'\n**Full version** (detailed, not squeezed into two pages): '
+           f'[PDF]({CV_DIR}/savin_vladimir_cv_full_en.pdf) · '
+           f'[DOCX]({CV_DIR}/savin_vladimir_cv_full_en.docx) · '
+           f'[as text]({CV_DIR}/savin_vladimir_cv_full_en.md) — easier for search and AI.\n'),
+}
+
 README_FOOTER = """
 ---
 
@@ -93,7 +104,8 @@ def readme_text(folder, lang, alt, rel=None):
         else:
             head += '\n' + photo
     footer = README_FOOTER
-    return head + '\n\n' + text.rstrip('\n') + '\n' + footer
+    extra = FULL_LINKS.get(lang, '')
+    return head + '\n\n' + text.rstrip('\n') + '\n' + extra + footer
 
 
 def is_topic(name):
