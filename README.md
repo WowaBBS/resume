@@ -1,4 +1,4 @@
-<p align="right"><a href="README.ru.md">Русский</a> · <b>English</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_en.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_en.docx">DOCX</a></p>
+<p align="right"><a href="README.ru.md">Русский</a> · <b>English</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_en.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_en.docx">DOCX</a> · <a href="cv/savin_vladimir_cv_full_en.md">Full text</a></p>
 
 # Vladimir Savin
 
@@ -92,8 +92,6 @@ Stack: Java, Oracle, PostgreSQL, Spring, JUnit, CI/CD.
 Samara State University, 1999–2005. Faculty of Mechanics and Mathematics, Computer Security. MSc equivalent.
 
 **Languages:** Russian — native; English — **B2** (technical documentation and written communication: confident; limited speaking practice).
-
-**Full version** (detailed, not squeezed into two pages): [PDF](cv/savin_vladimir_cv_full_en.pdf) · [DOCX](cv/savin_vladimir_cv_full_en.docx) · [as text](cv/savin_vladimir_cv_full_en.md) — easier for search and AI.
 
 ---
 

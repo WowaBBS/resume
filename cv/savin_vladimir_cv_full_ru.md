@@ -1,3 +1,5 @@
+<p align="right"><b>Русский</b> · <a href="../README.md">English</a> · <a href="savin_vladimir_cv_ru.pdf">PDF</a> · <a href="savin_vladimir_cv_ru.docx">DOCX</a></p>
+
 <!-- photo: D:\MyProj\Harness\Resume\public\resume\full\photo.jpg -->
 # Владимир Савин
 

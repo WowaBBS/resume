@@ -45,15 +45,9 @@ PDF_EN = f'[PDF]({CV_DIR}/savin_vladimir_cv_en.pdf)'
 DOCX_RU = f'[DOCX]({CV_DIR}/savin_vladimir_cv_ru.docx)'
 DOCX_EN = f'[DOCX]({CV_DIR}/savin_vladimir_cv_en.docx)'
 
-FULL_LINKS = {
-    'ru': (f'\n**Полная версия** (подробно, без сжатия под две страницы): '
-           f'[PDF]({CV_DIR}/savin_vladimir_cv_full_ru.pdf) · '
-           f'[DOCX]({CV_DIR}/savin_vladimir_cv_full_ru.docx) · '
-           f'[текстом]({CV_DIR}/savin_vladimir_cv_full_ru.md) — удобно для поиска и ИИ.\n'),
-    'en': (f'\n**Full version** (detailed, not squeezed into two pages): '
-           f'[PDF]({CV_DIR}/savin_vladimir_cv_full_en.pdf) · '
-           f'[DOCX]({CV_DIR}/savin_vladimir_cv_full_en.docx) · '
-           f'[as text]({CV_DIR}/savin_vladimir_cv_full_en.md) — easier for search and AI.\n'),
+FULL_MD = {
+    'ru': f'[Полный текст]({CV_DIR}/savin_vladimir_cv_full_ru.md)',
+    'en': f'[Full text]({CV_DIR}/savin_vladimir_cv_full_en.md)',
 }
 
 README_FOOTER = """
@@ -84,13 +78,15 @@ def readme_text(folder, lang, alt, rel=None):
                 '<b>Русский</b> · <a href="README.md">English</a>'
                 + '&nbsp;' * GAP +
                 f'<a href="{CV_DIR}/savin_vladimir_cv_ru.pdf">PDF</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv_ru.docx">DOCX</a></p>')
+                f'<a href="{CV_DIR}/savin_vladimir_cv_ru.docx">DOCX</a> · '
+                f'<a href="{CV_DIR}/savin_vladimir_cv_full_ru.md">Полный текст</a></p>')
     else:
         line = ('<p align="right">'
                 '<a href="README.ru.md">Русский</a> · <b>English</b>'
                 + '&nbsp;' * GAP +
                 f'<a href="{CV_DIR}/savin_vladimir_cv_en.pdf">PDF</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv_en.docx">DOCX</a></p>')
+                f'<a href="{CV_DIR}/savin_vladimir_cv_en.docx">DOCX</a> · '
+                f'<a href="{CV_DIR}/savin_vladimir_cv_full_en.md">Full text</a></p>')
     head = line
     if lang == 'ru':
         # GitHub draws a border under every H1. Declare the float after the
@@ -104,8 +100,7 @@ def readme_text(folder, lang, alt, rel=None):
         else:
             head += '\n' + photo
     footer = README_FOOTER
-    extra = FULL_LINKS.get(lang, '')
-    return head + '\n\n' + text.rstrip('\n') + '\n' + extra + footer
+    return head + '\n\n' + text.rstrip('\n') + '\n' + footer
 
 
 def is_topic(name):

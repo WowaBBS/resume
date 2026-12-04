@@ -1,4 +1,4 @@
-<p align="right"><b>Русский</b> · <a href="README.md">English</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_ru.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_ru.docx">DOCX</a></p>
+<p align="right"><b>Русский</b> · <a href="README.md">English</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_ru.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_ru.docx">DOCX</a> · <a href="cv/savin_vladimir_cv_full_ru.md">Полный текст</a></p>
 
 # Владимир Савин
 
@@ -95,8 +95,6 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 Самарский государственный университет, 1999–2005. Механико-математический факультет, «Компьютерная безопасность». Высшее.
 
 **Языки:** русский — родной; английский — **B2** (документация и переписка — уверенно, разговорная практика ограниченная).
-
-**Полная версия** (подробно, без сжатия под две страницы): [PDF](cv/savin_vladimir_cv_full_ru.pdf) · [DOCX](cv/savin_vladimir_cv_full_ru.docx) · [текстом](cv/savin_vladimir_cv_full_ru.md) — удобно для поиска и ИИ.
 
 ---
 
