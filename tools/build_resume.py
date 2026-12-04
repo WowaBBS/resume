@@ -69,24 +69,25 @@ def readme_text(folder, lang, alt, rel=None):
     if sep:
         head_lines = [l for l in head_text.split('\n') if l.strip() != '---']
         text = '\n'.join(head_lines).rstrip() + '\n\n## ' + rest
-    # One right-aligned line: switcher, a wide gap, then the documents.
-    # GitHub strips CSS, so the gap is made of non-breaking spaces — it depends on
-    # the window width, so the constant below is a knob, not a fixed layout.
-    GAP = 30  # how many non-breaking spaces between the two groups
+    # One right-aligned line of three groups: язык, версия, файлы.
+    # GitHub strips CSS, so the gaps are non-breaking spaces — it depends on the
+    # window width, so the constant below is a knob, not a fixed layout.
+    GAP = 30  # how many non-breaking spaces between groups
     if lang == 'ru':
-        line = ('<p align="right">'
-                '<b>Русский</b> · <a href="README.md">English</a>'
-                + '&nbsp;' * GAP +
-                f'<a href="{CV_DIR}/savin_vladimir_cv_ru.pdf">PDF</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv_ru.docx">DOCX</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv_full_ru.md">Полный текст</a></p>')
+        groups = [
+            '<b>Русский</b> · <a href="README.md">English</a>',
+            f'<b>Короткая</b> · <a href="{CV_DIR}/savin_vladimir_cv_full_ru.md">Полная</a>',
+            f'<a href="{CV_DIR}/savin_vladimir_cv_ru.pdf">PDF</a> · '
+            f'<a href="{CV_DIR}/savin_vladimir_cv_ru.docx">DOCX</a>',
+        ]
     else:
-        line = ('<p align="right">'
-                '<a href="README.ru.md">Русский</a> · <b>English</b>'
-                + '&nbsp;' * GAP +
-                f'<a href="{CV_DIR}/savin_vladimir_cv_en.pdf">PDF</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv_en.docx">DOCX</a> · '
-                f'<a href="{CV_DIR}/savin_vladimir_cv_full_en.md">Full text</a></p>')
+        groups = [
+            '<a href="README.ru.md">Русский</a> · <b>English</b>',
+            f'<b>Short</b> · <a href="{CV_DIR}/savin_vladimir_cv_full_en.md">Full</a>',
+            f'<a href="{CV_DIR}/savin_vladimir_cv_en.pdf">PDF</a> · '
+            f'<a href="{CV_DIR}/savin_vladimir_cv_en.docx">DOCX</a>',
+        ]
+    line = '<p align="right">' + ('&nbsp;' * GAP).join(groups) + '</p>'
     head = line
     if lang == 'ru':
         # GitHub draws a border under every H1. Declare the float after the

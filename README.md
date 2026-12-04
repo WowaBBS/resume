@@ -1,4 +1,4 @@
-<p align="right"><a href="README.ru.md">Русский</a> · <b>English</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_en.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_en.docx">DOCX</a> · <a href="cv/savin_vladimir_cv_full_en.md">Full text</a></p>
+<p align="right"><a href="README.ru.md">Русский</a> · <b>English</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Short</b> · <a href="cv/savin_vladimir_cv_full_en.md">Full</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="cv/savin_vladimir_cv_en.pdf">PDF</a> · <a href="cv/savin_vladimir_cv_en.docx">DOCX</a></p>
 
 # Vladimir Savin
 
