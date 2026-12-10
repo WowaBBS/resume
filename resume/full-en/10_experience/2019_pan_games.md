@@ -55,3 +55,17 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 **Scale**
 
 - 15 matches/second with 20 players each; 10,000 concurrent players (architected for 100,000); up to 34 orchestrators and 30 servers each (architecture: 500 and 100).
+
+**Queue and data delivery on files ("rooms")**
+
+- Each queue is a file on disk: header, then repeated blocks of packet size + binary packet.
+- Served by nginx over plain HTTP without TLS — twice the download speed and latency of HTTPS; the payload is encrypted inside the file, and the encryption and signature keys are given only to clients allowed to read it.
+- The client fetches only the remainder from its last offset (HTTP range); if the file has not changed it gets 304 Not Modified by ETag and downloads nothing. The status room is the exception: its whole body is sent on change.
+- The client keeps a local copy and can work offline with the last known data.
+- Two modes: queue and plain data; served through a CDN.
+- Used for: a shared status room (maintenance, overload, which servers to connect to); per-client async response rooms; the project inventory room (tree, diffs, a new room once diffs pile up, the old one serving old sessions); the per-user inventory room following the project rules.
+- Result: server load about 100 times lower, response time about 1 second instead of 30–60.
+- Scale: up to 20,000 rooms at once, 10,000 clients, one poll per second; a session room is usually up to 32 KB (up to 256 KB for long sessions), the project room up to 500 MB, a user room usually under 30 KB.
+- Planned: player and group chats on rooms, a score list following the "smart client, dumb backend" rule, and moving an inventory between servers as a single signed file.
+- Separate queues for specific cases: Telegram delivery (non-sequential because of rate rules) and match/team build queues (regions, multi-region membership, several build parameters).
+

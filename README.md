@@ -4,7 +4,10 @@
 
 **Tech Lead / Senior C++ Programmer — Unreal Engine**
 
-Remote (EU / worldwide) · open to occasional travel · +7 917 143-51-22 · wowabbs+hh1@gmail.com · Telegram @wowabb · github.com/WowaBBS
+Remote (EU / worldwide) · open to occasional travel
+
+Telephone: +7 917 143-51-22 · Email: wowabbs+hh1@gmail.com
+Telegram: @wowabb · GitHub: github.com/WowaBBS
 
 ## Summary
 
@@ -12,10 +15,12 @@ Tech Lead / Senior C++ Programmer with 25 years in commercial software and 14 ye
 
 ## Core Skills
 
-- C++ (11/14/17/20), Unreal Engine 4/5, Blueprint, C#, Lua, PHP
+- C++17 (primary), C++11/14, familiar with C++20; Unreal Engine 4/5, Blueprint, C#, Lua, PHP
 - Gameplay: inventory, attributes and modifiers, save/load, UI, interactions
 - Networking: replication, server-side validation, anti-cheat, digital signatures
 - Backend: game server orchestration, matchmaking, metrics, analytics, monitoring
+- High-load services: 10,000 concurrent players, 15 matches/s, multithreading, atomics, lock-free structures, sharding and scaling
+- Security: cryptography (symmetric and asymmetric), digital signatures, incident analysis
 - Tooling: profilers, editors, ImGui, logging and build systems
 - Cross-platform: Windows, Linux, macOS, iOS, Android; CI/CD, Docker, Kubernetes
 - Practices: code review, automated tests, mentoring, technical interviews
@@ -32,7 +37,7 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 - **Networking and anti-cheat:** replicated inventory with minimized traffic; "smart client — dumb backend" — heavy work on the client, the server validates rules and digital signatures, with part of the validation duplicated client-side to avoid latency.
 - **Developer platform:** JSON serialization on UE reflection aware of `UStruct`/`UProperty` — no hand-written serialization code, used for communication with any service; a single client–backend integration layer; a content loader bypassing the stock pipeline; logging and a UE log parser collecting logs from all servers and clients.
 - **Integrations:** purchases via Steamworks and EOS SDKs (internal API used by every developer), IronSource and Tenjin for rewarded-ad purchases, GameAnalytics, Firebase, MMPs; keeping third-party integrations alive across UE and Android/macOS API migrations.
-- **Backend:** a modular monolith on PHP with per-server service activation; game server orchestrator with resource-based shutdown and a pool of ready-to-play instances, matchmaking, inventory, friends and chats, monitoring with Telegram alerts, and a metrics/analytics platform.
+- **Backend:** a modular monolith on PHP with per-server service activation; game server orchestrator with resource-based shutdown and a pool of ready-to-play instances, matchmaking, inventory, friends and chats, monitoring with Telegram alerts, and a metrics/analytics platform. Own file-based queue and delivery ("rooms"): the client fetches only the remaining bytes via HTTP Range and gets 304 by ETag when nothing changed; up to 20,000 rooms — 100x less load and 1 s instead of 30–60.
 - **Engineering practice:** automated tests on the backend and in C++ — about 120 files and 15,000 lines, scenario checks (request → response → resulting state) for inventory, lobby, queues, and match start; a Docker/Kubernetes specification for the orchestrator; CI/CD and builds for five platforms.
 - **Scale:** 15 matches/second with 20 players each; 10,000 concurrent players (architected for 100,000); up to 34 orchestrators and 30 servers each (architecture: 500 and 100).
 
@@ -82,10 +87,10 @@ Stack: Java, Oracle, PostgreSQL, Spring, JUnit, CI/CD.
 
 ## Projects
 
-**BULLET YEETERS** — [Steam](https://store.steampowered.com/app/3624020/BULLET_YEETERS) · [Epic Games Store](https://store.epicgames.com/en-US/p/bullet-yeeters-438176)
-**INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
-**Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
-**WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — build system for C++ projects; used in Exoplanet First Contact.
+- **BULLET YEETERS** — [Steam](https://store.steampowered.com/app/3624020/BULLET_YEETERS) · [Epic Games Store](https://store.epicgames.com/en-US/p/bullet-yeeters-438176)
+- **INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
+- **Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
+- **WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — build system for C++ projects; used in Exoplanet First Contact.
 
 ## Education
 

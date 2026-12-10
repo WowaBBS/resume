@@ -7,8 +7,9 @@
 **Tech Lead / Senior C++ Programmer — Unreal Engine**
 
 Самара · удалённо (Россия / Европа) · готов к командировкам
-+7 917 143-51-22 · wowabbs+hh1@gmail.com
-Telegram @wowabb · github.com/WowaBBS
+
+Телефон: +7 917 143-51-22 · Email: wowabbs+hh1@gmail.com
+Telegram: @wowabb · GitHub: github.com/WowaBBS
 
 ## О себе
 
@@ -16,11 +17,12 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 
 ## Ключевые компетенции
 
-- C++ (11/14/17/20), Unreal Engine 4/5, Blueprint, C#, Lua, PHP
+- C++17 (основной), C++11/14, знаком с C++20; Unreal Engine 4/5, Blueprint, C#, Lua, PHP
 - Gameplay: инвентарь, параметры и модификаторы, сохранения, GUI, взаимодействия
-- Клиент-сервер: репликация, серверная валидация, античит, цифровые подписи
-- Бэкенд: оркестрация игровых серверов, матчмейкинг, метрики, аналитика, мониторинг
-- Инструменты и практики: профайлеры, редакторы, ImGui, логирование, сборки; code review, автотесты, менторинг
+- Клиент-сервер: репликация, валидация, античит, цифровые подписи; безопасность: криптография
+- Бэкенд: оркестрация серверов, матчмейкинг, метрики, мониторинг; 10 000 CCU, 15 матчей/с
+- Высоконагруженные сервисы: многопоточность, атомики, lock-free, шардирование
+- Инструменты и практики: профайлеры, ImGui, логирование, сборки; code review, автотесты, менторинг
 - Кроссплатформенность: Windows, Linux, macOS, iOS, Android; CI/CD, Docker, Kubernetes
 
 ## Опыт работы
@@ -34,8 +36,8 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 - **Gameplay:** системы для RPG и шутеров — инвентарь, параметры и модификаторы, сохранения, GUI, взаимодействия; прототипы TPS/FPS/RTS и Ability system.
 - **Сеть и античит:** реплицируемый инвентарь с минимизацией трафика; принцип «умный клиент — глупый бэкенд» — вычисления на клиенте, сервер проверяет правила и цифровые подписи, часть проверок дублируется на клиенте ради отсутствия лагов.
 - **Платформа для разработчиков:** JSON-сериализация на рефлексии UE с учётом `UStruct`/`UProperty` — ручной код не нужен, использовалась для обмена с любыми сервисами; единый слой интеграции с бэкендом; загрузчик контента в обход штатного пайплайна; логирование и парсер логов UE со всех серверов и клиентов.
-- **Интеграции:** покупки через Steamworks SDK и EOS SDK (внутренний API для всех разработчиков), IronSource и Tenjin для покупок за рекламу, GameAnalytics, Firebase, MMP; обновление интеграций при миграциях UE и API Android/macOS.
-- **Бэкенд:** модульный монолит на PHP с выборочной активацией сервисов на сервере; оркестратор игровых серверов с остановкой по ресурсам и пулом готовых игр, матчмейкинг, инвентарь, друзья и чаты, мониторинг с алертами в Telegram, система метрик и аналитики.
+- **Интеграции:** Steamworks и EOS SDK, IronSource и Tenjin (покупки за рекламу), GameAnalytics, Firebase, MMP; обновление при миграциях UE и API Android/macOS.
+- **Бэкенд:** модульный монолит на PHP с выборочной активацией сервисов на сервере; оркестратор игровых серверов с остановкой по ресурсам и пулом готовых игр, матчмейкинг, инвентарь, друзья и чаты, мониторинг с алертами в Telegram, система метрик и аналитики. Своя очередь на файлах («комнаты»): докачка остатка по HTTP range, 304 по ETag, 20 000 комнат — нагрузка ниже в 100 раз, отклик 1 с вместо 30–60 с.
 - **Практики:** автотесты на бэкенде и в C++ — около 120 файлов и 15 000 строк: сценарные проверки «запрос → ответ → состояние» для инвентаря, лобби, очередей, старта матчей; ТЗ на контейнеризацию оркестратора (Docker/Kubernetes); CI/CD и сборка под пять платформ.
 - **Масштаб:** 15 матчей/с по 20 игроков; 10 000 игроков онлайн при архитектуре на 100 000; до 34 оркестраторов и 30 серверов на каждый (архитектура — 500 и 100).
 
@@ -85,16 +87,16 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 
 ## Проекты
 
-**BULLET YEETERS** — [Steam](https://store.steampowered.com/app/3624020/BULLET_YEETERS) · [Epic Games Store](https://store.epicgames.com/en-US/p/bullet-yeeters-438176)
-**INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
-**Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
-**WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — сборка C++-проектов; применялась в Exoplanet First Contact.
+- **BULLET YEETERS** — [Steam](https://store.steampowered.com/app/3624020/BULLET_YEETERS) · [Epic Games Store](https://store.epicgames.com/en-US/p/bullet-yeeters-438176)
+- **INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
+- **Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
+- **WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — сборка C++-проектов; применялась в Exoplanet First Contact.
 
 ## Образование
 
 Самарский государственный университет, 1999–2005. Механико-математический факультет, «Компьютерная безопасность». Высшее.
 
-**Языки:** русский — родной; английский — **B2** (документация и переписка — уверенно, разговорная практика ограниченная).
+**Языки:** русский — родной; английский — **B2**.
 
 ---
 

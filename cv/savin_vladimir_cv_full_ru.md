@@ -84,6 +84,19 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 
 - 15 матчей/с по 20 игроков; 10 000 игроков онлайн при архитектуре на 100 000; до 34 оркестраторов и 30 серверов на каждый (архитектура — 500 и 100).
 
+**Очередь и доставка данных на файлах («комнаты»)**
+
+- Каждая очередь — файл в ФС: заголовок, затем повторяющиеся блоки «размер пакета + бинарный пакет».
+- Файл отдаётся nginx по HTTP без TLS — вдвое быстрее по скачиванию и отклику, чем по HTTPS; содержимое шифруется внутри, ключи шифрования и проверки подписи выдаются только клиентам, которым разрешено читать.
+- Клиент докачивает только остаток тела с последнего смещения (HTTP range); если файл не изменился — 304 Not Modified по ETag и ничего не качается. Комната статуса — исключение, там при изменении отправлялось всё тело.
+- У клиента локальная копия: работает без сети и восстанавливает последние известные данные.
+- Режимы «очередь» и «просто данные»; раздача через CDN.
+- Применение: общая комната статуса (ведутся работы, перегрузка, к каким серверам подключаться); комната асинхронных ответов на клиента; комната проектного инвентаря (дерево, диффы, новая комната при накоплении диффов, старая живёт для старых сессий); комната пользовательского инвентаря по правилам проектного.
+- Результат: нагрузка на сервер ниже примерно в 100 раз, отклик — около 1 секунды вместо 30–60.
+- Масштаб: до 20 000 комнат одновременно, 10 000 клиентов, опрос раз в секунду; сессионная комната обычно до 32 КБ (при долгой сессии до 256 КБ), комната проекта — до 500 МБ, пользовательская — обычно меньше 30 КБ.
+- Планировалось: чаты и групповые чаты на комнатах, скорлист по принципу «умный клиент — глупый бэкенд», перенос инвентаря между серверами целым подписанным файлом.
+- Отдельные очереди под специфику: отправка в Telegram (непоследовательная из-за правил), сборка команд и игр (регионы, многозначная принадлежность, несколько параметров).
+
 ### Alersteam — Senior C++ Programmer
 Сентябрь 2018 — август 2023 · 5 лет · **Exoplanet First Contact** (Steam) · совмещение
 
@@ -130,10 +143,12 @@ Tech Lead / Senior C++ Programmer: 25 лет в коммерческой раз�
 
 ## Проекты
 
-**BULLET YEETERS** — [Steam](https://store.steampowered.com/app/3624020/BULLET_YEETERS) · [Epic Games Store](https://store.epicgames.com/en-US/p/bullet-yeeters-438176)
-**INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
-**Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
-**WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — сборка C++-проектов; применялась в Exoplanet First Contact.
+- **BULLET YEETERS** — [Steam](https://store.steampowered.com/app/3624020/BULLET_YEETERS) · [Epic Games Store](https://store.epicgames.com/en-US/p/bullet-yeeters-438176)
+- **INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
+- **Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
+- **WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — сборка C++-проектов; применялась в Exoplanet First Contact.
+
+- **Исследовательские проекты (для себя)** — парсеры, трансляторы и интерпретаторы языков (HTML-парсер, устойчивый к битой разметке — [код в WLib.php](https://github.com/WowaBBS/WLib.php/tree/master/Src/WLib/XML); интерпретатор FORTH-подобного языка); в школе — две ОС под x286 и x386: планировщик, изоляция процессов, файловая система, оптимизация отрисовки.
 
 ## Образование
 
