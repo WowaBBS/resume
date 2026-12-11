@@ -17,6 +17,7 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 
 **Networking and anti-cheat**
 
+- **pcap traffic analyser via PHP FFI** (libpcap/Npcap) — non-blocking capture integrated into the event loop, BPF filters, packet injection, Ethernet/IPv4/IPv6/TCP (with options)/UDP parsing; built to understand an in-game latency drop.
 - Replicated inventory with incremental updates and item interaction rules: the full INSOMNIA feature set while minimizing traffic.
 - "Smart client — dumb backend": computation on the client, the server validates rules and digital signatures, with part of the validation duplicated client-side to avoid latency.
 

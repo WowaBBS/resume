@@ -14,13 +14,15 @@ Tech Lead / Senior C++ Programmer with 25 years in commercial software and 14 ye
 
 ## Core Skills
 
-- C++ (11/14/17/20), Unreal Engine 4/5, Blueprint, C#, Lua, PHP
+- C++17 (primary), C++11/14, familiar with C++20; Unreal Engine 4/5, Blueprint, C#, Lua, PHP
 - Gameplay: inventory, attributes and modifiers, save/load, UI, interactions
 - Networking: replication, server-side validation, anti-cheat, digital signatures
 - Backend: game server orchestration, matchmaking, metrics, analytics, monitoring
-- Tooling: profilers, editors, ImGui, logging and build systems
-- Cross-platform: Windows, Linux, macOS, iOS, Android; CI/CD, Docker, Kubernetes
+- High-load services: 10,000 CCU, 15 matches/s, multithreading, atomics, lock-free structures, sharding
+- Security: cryptography, digital signatures, incident analysis
+- Tooling: profilers, ImGui, logging and build systems
 - Practices: code review, automated tests, mentoring, technical interviews
+- Cross-platform: Windows, Linux, macOS, iOS, Android; CI/CD, Docker, Kubernetes
 
 ## Experience
 
@@ -43,6 +45,7 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 
 **Networking and anti-cheat**
 
+- **pcap traffic analyser via PHP FFI** (libpcap/Npcap) — non-blocking capture integrated into the event loop, BPF filters, packet injection, Ethernet/IPv4/IPv6/TCP (with options)/UDP parsing; built to understand an in-game latency drop.
 - Replicated inventory with incremental updates and item interaction rules: the full INSOMNIA feature set while minimizing traffic.
 - "Smart client — dumb backend": computation on the client, the server validates rules and digital signatures, with part of the validation duplicated client-side to avoid latency.
 
@@ -145,7 +148,6 @@ Stack: Java, Oracle, PostgreSQL, Spring, JUnit, CI/CD.
 - **INSOMNIA: The Ark** — [Steam](https://store.steampowered.com/app/783170/INSOMNIA_The_Ark) · [MobyGames](https://www.mobygames.com/game/114363/insomnia-the-ark/credits/windows/)
 - **Exoplanet First Contact** — [Steam](https://store.steampowered.com/app/531660/Exoplanet_First_Contact/)
 - **WBuild.php** — [github.com/WowaBBS/WBuild.php](https://github.com/WowaBBS/WBuild.php) — build system for C++ projects; used in Exoplanet First Contact.
-
 - **Research projects (personal)** — parsers, translators and language interpreters (an HTML parser tolerant of broken markup — [code in WLib.php](https://github.com/WowaBBS/WLib.php/tree/master/Src/WLib/XML); a FORTH-like interpreter); at school, two OSes for x286 and x386: scheduler, process isolation, file system, rendering optimisation.
 
 ## Education
