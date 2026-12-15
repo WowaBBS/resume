@@ -6,6 +6,6 @@
 - Backend: game server orchestration, matchmaking, metrics, monitoring, data layer (ORM)
 - High-load services (highload): 10,000 concurrent players, 15 matches/s, multithreading, atomics, lock-free structures, sharding and scaling
 - Security: cryptography (symmetric and asymmetric), digital signatures, incident analysis
-- Tooling: profilers, editors, ImGui, logging and build systems
+- Tooling: profilers, editors, ImGui, desktop applications, logging and build systems
 - Cross-platform: Windows, Linux, macOS, iOS, Android; CI/CD, Docker, Kubernetes
-- Practices: code review, automated tests, mentoring, technical interviews, desktop applications
+- Practices: code review, automated tests, mentoring, technical interviews
