@@ -46,6 +46,8 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 - Matchmaking: server region selection, team formation by parameters.
 - Inventory, friends and chats, monitoring with Telegram alerts, push notifications, metrics and analytics.
 
+**Data layer:** declarative schema definition — tables, typed fields with defaults, primary keys, unique indexes, computed fields, migrations (Update/Upgrade) and transactions; a table manager with property access.
+
 **Engineering practice**
 
 - Migrated the project between UE versions, updated third-party integrations, kept it running on Windows, Linux, macOS, iOS and Android.

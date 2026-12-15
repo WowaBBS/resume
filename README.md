@@ -11,19 +11,19 @@ Telegram: @wowabb · GitHub: github.com/WowaBBS
 
 ## Summary
 
-Tech Lead / Senior C++ Programmer with 25 years in commercial software and 14 years in game development. Lead Programmer on INSOMNIA: The Ark, then 6 years 7 months as Tech Lead at PAN GAMES on Unreal Engine (UE4 → UE5). Owned the architecture of ~45 subsystems, led a team of up to 30 engineers (6 C++ / 15 Blueprint) and shipped to five platforms. Strong in gameplay systems for RPGs and shooters (inventory, attributes and modifiers, saves, UI), client–server networking, developer tools, and backend services for online games. Comfortable diving into large unfamiliar codebases and refactoring legacy code without a rewrite.
+Tech Lead / Senior C++ Programmer with 25 years in commercial software and 14 years in game development. Tech Lead since 2011: Studio MONO (INSOMNIA: The Ark), then 6 years 7 months at PAN GAMES on Unreal Engine (UE4 → UE5). Owned the architecture of ~45 subsystems, led a team of up to 30 engineers (6 C++ / 15 Blueprint) and shipped to five platforms. Strong in gameplay systems for RPGs and shooters (inventory, attributes and modifiers, saves, UI), client–server networking, developer tools, and backend services for online games. Comfortable diving into large unfamiliar codebases and doing refactoring of legacy code without a rewrite.
 
 ## Core Skills
 
 - C++17 (primary), C++11/14, familiar with C++20; Unreal Engine 4/5, Blueprint, C#, Lua, PHP
 - Gameplay: inventory, attributes and modifiers, save/load, UI, interactions
 - Networking: replication, server-side validation, anti-cheat, digital signatures
-- Backend: game server orchestration, matchmaking, metrics, analytics, monitoring
-- High-load services: 10,000 concurrent players, 15 matches/s, multithreading, atomics, lock-free structures, sharding and scaling
+- Backend: game server orchestration, matchmaking, metrics, monitoring, data layer (ORM)
+- High-load services (highload): 10,000 concurrent players, 15 matches/s, multithreading, atomics, lock-free structures, sharding and scaling
 - Security: cryptography (symmetric and asymmetric), digital signatures, incident analysis
 - Tooling: profilers, editors, ImGui, logging and build systems
 - Cross-platform: Windows, Linux, macOS, iOS, Android; CI/CD, Docker, Kubernetes
-- Practices: code review, automated tests, mentoring, technical interviews
+- Practices: code review, automated tests, mentoring, technical interviews, desktop applications
 
 ## Experience
 

@@ -10,7 +10,7 @@ Remote (EU / worldwide) · open to occasional travel · +7 917 143-51-22 · wowa
 
 ## Summary
 
-Tech Lead / Senior C++ Programmer with 25 years in commercial software and 14 years in game development. Lead Programmer on INSOMNIA: The Ark, then 6 years 7 months as Tech Lead at PAN GAMES on Unreal Engine (UE4 → UE5). Owned the architecture of ~45 subsystems, led a team of up to 30 engineers (6 C++ / 15 Blueprint) and shipped to five platforms. Strong in gameplay systems for RPGs and shooters (inventory, attributes and modifiers, saves, UI), client–server networking, developer tools, and backend services for online games. Comfortable diving into large unfamiliar codebases and refactoring legacy code without a rewrite.
+Tech Lead / Senior C++ Programmer with 25 years in commercial software and 14 years in game development. Tech Lead since 2011: Studio MONO (INSOMNIA: The Ark), then 6 years 7 months at PAN GAMES on Unreal Engine (UE4 → UE5). Owned the architecture of ~45 subsystems, led a team of up to 30 engineers (6 C++ / 15 Blueprint) and shipped to five platforms. Strong in gameplay systems for RPGs and shooters (inventory, attributes and modifiers, saves, UI), client–server networking, developer tools, and backend services for online games. Comfortable diving into large unfamiliar codebases and refactoring legacy code without a rewrite.
 
 ## Core Skills
 
@@ -74,6 +74,8 @@ Stack: C++, Unreal Engine 5, Blueprint, PHP, MySQL, C#, PlayFab, Azure, Docker, 
 - Matchmaking: server region selection, team formation by parameters.
 - Inventory, friends and chats, monitoring with Telegram alerts, push notifications, metrics and analytics.
 
+**Data layer:** declarative schema definition — tables, typed fields with defaults, primary keys, unique indexes, computed fields, migrations (Update/Upgrade) and transactions; a table manager with property access.
+
 **Engineering practice**
 
 - Migrated the project between UE versions, updated third-party integrations, kept it running on Windows, Linux, macOS, iOS and Android.
@@ -133,6 +135,7 @@ Stack: Java, Oracle, PostgreSQL, Spring, JUnit, CI/CD.
 - Optimized a database query behind a report: generation time dropped from days to minutes.
 - Refactored a PDF network-schema generator into 250+ classes instead of a class of static methods, keeping functionality and enabling extension.
 - Built a mock-testing library so other teams could write their own automated tests, and a grant auditing system that analyzes the grant inheritance graph.
+- Added a layer over the ORM: each row got a proxy object describing its behaviour according to its type (a field value), so rows behaved differently within the same table.
 
 ### Earlier, 2000–2010
 
